@@ -11,6 +11,7 @@ export function slugify(input: string, separatorOrOptions?: string | SlugifyOpti
       : separatorOrOptions ?? {}
 
   const { separator = '-', lowercase = true, maxLength } = options
+  if (separator.length > 10) throw new RangeError('slugify: separator must be 10 characters or fewer')
 
   let str = input
     // normalize unicode: decompose accented chars (é → e + ́)
