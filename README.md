@@ -58,6 +58,8 @@ Returns a `string`. Returns `''` for empty or all-special-character input.
 - Unicode accents are stripped via `NFD` normalization (`é → e`, `ö → o`).
 - Consecutive non-alphanumeric characters are collapsed into a single separator.
 - Leading and trailing separators are removed.
+- The `separator` is safely escaped before use in regex — passing `+`, `.*`, or other regex chars is safe.
+- For untrusted input, always set `maxLength` to avoid generating unexpectedly long slugs.
 
 ## License
 
